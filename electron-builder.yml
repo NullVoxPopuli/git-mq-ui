@@ -26,3 +26,5 @@ mac:
     - zip
   # Ad-hoc signature: Apple Silicon refuses to run unsigned apps. There is no Developer ID yet.
   identity: "-"
+  # Hardened runtime is for notarization. With an ad-hoc signature it blocks Electron from loading its own libraries.
+  hardenedRuntime: false
