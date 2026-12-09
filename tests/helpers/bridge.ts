@@ -10,11 +10,15 @@ import type { Commit, GitMqBridge, Snapshot, Status } from "#app/bridge.ts";
  * so only the IPC transport is fake.
  * Calls that change the queue are recorded with `assert.step`.
  */
-export function setupBridge(hooks: NestedHooks, options: { repo?: string | null } = {}) {
+export function setupBridge(
+  hooks: NestedHooks,
+  options: { repo?: string | null; edit?: (status: Status) => void } = {},
+) {
   hooks.beforeEach(function (assert) {
     const snapshot = structuredClone(fixture.snapshot) as unknown as Snapshot;
     const status = structuredClone(fixture.snapshot.status.value) as unknown as Status;
 
+    options.edit?.(status);
     snapshot.status = { value: status };
 
     let repo = options.repo === undefined ? snapshot.repo : options.repo;

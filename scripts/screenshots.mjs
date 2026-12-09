@@ -31,15 +31,27 @@ await mkdir(out, { recursive: true });
 
 const app = await _electron.launch({
   executablePath: electronPath,
-  args: [root, `--repo=${repo}`, `--user-data-dir=${userData}`],
+  args: [root, `--repo=${repo}`, `--user-data-dir=${userData}`, "--force-device-scale-factor=1"],
 });
 
 const page = await app.firstWindow();
 
+await page.emulateMedia({ colorScheme: theme });
+await page.waitForSelector("h1");
+
+/**
+ * The window manager can still resize the window while it opens,
+ * so the size is set once the page is up, and checked.
+ */
 await app.evaluate(({ BrowserWindow }) => {
   BrowserWindow.getAllWindows()[0].setContentSize(1280, 800);
 });
-await page.emulateMedia({ colorScheme: theme });
+await page.waitForFunction(() => innerWidth === 1280 && innerHeight === 800);
+
+/**
+ * The flows fit their view once, at the first size, so the page loads again.
+ */
+await page.reload();
 await page.waitForSelector("h1");
 
 const pause = (ms) => page.waitForTimeout(ms);
@@ -119,9 +131,9 @@ async function video() {
   await go("/", "Overview");
   await pause(1500);
   await page.getByRole("button", { name: "Drain once" }).click();
-  await page.getByText("Batch #4, started").waitFor({ timeout: 60_000 });
+  await page.getByText("Testing (batch #4)").waitFor({ timeout: 60_000 });
   await pause(1500);
-  await page.getByText("No batch is running.").waitFor({ timeout: 120_000 });
+  await page.getByText("No batch is running").waitFor({ timeout: 120_000 });
   await pause(2500);
 
   await go("/failures", "Failures");

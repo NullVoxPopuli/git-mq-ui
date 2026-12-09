@@ -68,6 +68,7 @@
     "ember-resources": "^7.1.0",
     "ember-scoped-css": "^3.5.4",
     "ember-source": "~7.4.2",
+    "ember-xyflow": "0.1.1",
     "eslint": "^10.16.0",
     "globals": "^17.15.0",
     "nvp.ui": "^0.18.1",

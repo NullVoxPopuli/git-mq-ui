@@ -1,5 +1,5 @@
-import { BisectTree } from "#components/bisect-tree.gts";
 import { LogView } from "#components/log-view.gts";
+import { BisectFlow } from "#components/queue-flow.gts";
 import { StateBadge } from "#components/state-badge.gts";
 import { ago, seconds, shortSha } from "#utils/format.ts";
 
@@ -48,7 +48,7 @@ const isLatest = (batch: Batch, all: Batch[]) => all[0] === batch;
       {{#if (isLatest batch @model.batches)}}
         {{#if batch.bisects}}
           {{#if @model.lastBisectTree}}
-            <BisectTree @tree={{@model.lastBisectTree}} />
+            <BisectFlow @tree={{@model.lastBisectTree}} />
           {{/if}}
         {{/if}}
       {{/if}}

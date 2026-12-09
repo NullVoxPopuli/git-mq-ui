@@ -49,7 +49,7 @@ module("Pages", function (hooks) {
 
     assert.dom("section[id^='batch-']").exists({ count: 3 });
     assert.dom("#batch-3").includesText("4 tested, 3 landed, 1 quarantined.");
-    assert.dom("#batch-3 [aria-label='Bisect steps'] li").exists({ count: 5 });
+    assert.dom("#batch-3 [aria-label='Bisect steps'] .ember-flow__node").exists({ count: 5 });
     assert.dom("#batch-2").includesText("1 with conflicts");
     assert.dom("#batch-2 [aria-label='Bisect steps']").doesNotExist();
   });

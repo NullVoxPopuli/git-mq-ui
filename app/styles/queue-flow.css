@@ -1,0 +1,201 @@
+/**
+ * The cards render inside ember-xyflow's node wrappers,
+ * so these are plain global classes.
+ */
+.qf {
+  height: 30rem;
+  margin-block-end: var(--gap-4);
+  border: 1px solid var(--border-color);
+  border-radius: calc(var(--radius) * 2);
+  overflow: hidden;
+  --qf-good: light-dark(#1a7f37, #3fb950);
+  --qf-bad: light-dark(#cf222e, #f85149);
+  --qf-busy: light-dark(#0969da, #58a6ff);
+  --qf-wait: light-dark(#9a6700, #d29922);
+}
+
+.qf .ember-flow {
+  background: var(--color-page-background);
+}
+
+.qf-card {
+  --tone: var(--border-color);
+  box-sizing: border-box;
+  width: 220px;
+  min-height: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-1);
+  padding: var(--padding-2) var(--padding-3);
+  border: 1px solid color-mix(in oklab, var(--tone) 55%, transparent);
+  border-inline-start: 4px solid var(--tone);
+  border-radius: calc(var(--radius) * 2);
+  background: color-mix(in oklab, var(--color-page-background) 92%, var(--tone));
+  color: var(--color-text);
+  font-size: 0.8125rem;
+  text-align: start;
+}
+
+.qf-card[data-state="queued"] {
+  --tone: var(--qf-wait);
+}
+
+.qf-card[data-state="testing"],
+.qf-card[data-state="bisected"] {
+  --tone: var(--qf-busy);
+}
+
+.qf-card[data-state="landed"] {
+  --tone: var(--qf-good);
+}
+
+.qf-card[data-state="quarantined"] {
+  --tone: var(--qf-bad);
+}
+
+.qf-card--lease {
+  --tone: light-dark(#8250df, #a371f7);
+}
+
+.qf-card--lease[data-expired] {
+  --tone: var(--qf-bad);
+}
+
+.qf-card--target {
+  --tone: var(--qf-good);
+  width: 160px;
+}
+
+.qf-card__title {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+a.qf-card__title:hover,
+a.qf-card__title:focus-visible {
+  text-decoration: underline;
+}
+
+.qf-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-2);
+  opacity: 0.85;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.qf-card__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+}
+
+.qf-card__items a {
+  color: inherit;
+}
+
+.qf-batch {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: var(--padding-2);
+  border: 1px dashed color-mix(in oklab, var(--color-text) 35%, transparent);
+  border-radius: calc(var(--radius) * 3);
+}
+
+.qf-batch[data-active] {
+  border: 2px solid var(--qf-busy);
+  background: color-mix(in oklab, var(--qf-busy) 6%, transparent);
+}
+
+.qf-batch__gates {
+  display: flex;
+  gap: var(--gap-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.75rem;
+}
+
+.qf-batch__gates li {
+  --tone: var(--border-color);
+  display: flex;
+  gap: var(--gap-1);
+  padding: 2px var(--padding-2);
+  border: 1px solid var(--tone);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--tone) 14%, transparent);
+}
+
+.qf-batch__gates li[data-status="running"] {
+  --tone: var(--qf-busy);
+}
+
+.qf-batch__gates li[data-status="passed"] {
+  --tone: var(--qf-good);
+}
+
+.qf-batch__gates li[data-status="failed"] {
+  --tone: var(--qf-bad);
+}
+
+.qf-batch__gate-time {
+  opacity: 0.75;
+}
+
+.qf-batch__idle {
+  margin: 0;
+  font-size: 0.8125rem;
+  opacity: 0.75;
+}
+
+.qf-lane {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+.qf .edge--waiting path,
+.qf .edge--stack path,
+.qf .edge--submit path {
+  stroke-dasharray: 5 5;
+}
+
+.qf .edge--landed path {
+  stroke: var(--qf-good);
+}
+
+.qf .edge--failed path,
+.qf .edge--quarantined path {
+  stroke: var(--qf-bad);
+}
+
+.qf .edge--testing path,
+.qf .edge--bisected path {
+  stroke: var(--qf-busy);
+}
+
+/**
+ * Nothing in these flows can be connected by hand, so the handles only anchor edges.
+ */
+.qf .ember-flow__handle {
+  opacity: 0;
+}
+
+/**
+ * A stacked worktree is indented under its parent, so the edge leaves near the left edge.
+ */
+.qf .ember-flow__handle.qf-handle--below {
+  left: 12px;
+}
