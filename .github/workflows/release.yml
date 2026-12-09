@@ -51,6 +51,8 @@ jobs:
       - run: pnpm electron-builder ${{ matrix.args }} --config.extraMetadata.version=${{ steps.version.outputs.version }}
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: false
+          # The macOS signature is ad-hoc and uses no secrets, so pull request builds get it too.
+          CSC_FOR_PULL_REQUEST: true
       - uses: actions/upload-artifact@v4
         with:
           name: git-mq-ui-${{ matrix.os }}
