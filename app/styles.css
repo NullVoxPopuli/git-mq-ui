@@ -1,0 +1,49 @@
+body {
+  margin: 0;
+  font-family: var(--font);
+}
+
+h1 {
+  margin-block: 0 var(--gap-4);
+  font-size: 1.5rem;
+}
+
+h2 {
+  margin-block: var(--gap-4) var(--gap-2);
+  font-size: 1.125rem;
+}
+
+code,
+pre {
+  font-family: ui-monospace, monospace;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--gap-3);
+  margin-block-end: var(--gap-4);
+
+  & h1 {
+    margin: 0;
+  }
+
+  & > :not(:first-child):last-child {
+    margin-inline-start: auto;
+  }
+}
+
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-3);
+}
+
+.error {
+  color: light-dark(#cf222e, #f85149);
+}
+
+.muted {
+  opacity: 0.75;
+}
