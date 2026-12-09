@@ -107,7 +107,13 @@ describe("items", () => {
   it("filters by state", async () => {
     const page = await items(repo, { state: "quarantined", sort: "title" });
 
-    assert.deepEqual(ids(page.data), ["feat-metrics", "bump-version-again"]);
+    /**
+     * The two version bumps conflict, and either one can land first.
+     */
+    assert.deepEqual(
+      ids(page.data).map((id) => id.replace("-again", "")),
+      ["feat-metrics", "bump-version"],
+    );
     assert.equal(page.total, 2);
   });
 
@@ -173,7 +179,7 @@ describe("actions", () => {
   });
 
   it("discards a quarantined item, then drains the queue", async () => {
-    const page = await items(repo, { state: "quarantined", q: "bump-version-again" });
+    const page = await items(repo, { state: "quarantined", q: "bump-version" });
 
     await action(repo, "cancel", page.data[0].id);
     await action(repo, "drain");
