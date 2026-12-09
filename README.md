@@ -4,7 +4,7 @@ A desktop app that shows the state of a [git-mq](https://github.com/stefanpenner
 
 ![The app drains a queue: the active batch runs its gates, a broken commit is bisected out, and the failure card shows up](docs/demo.gif)
 
-## Run it
+## Install
 
 1. Install git-mq, so that `git mq` works in a terminal:
 
@@ -12,20 +12,34 @@ A desktop app that shows the state of a [git-mq](https://github.com/stefanpenner
    cargo install --git https://github.com/stefanpenner/git-mq
    ```
 
-2. Install the dependencies and start the app:
+2. Download the app for your system from the [latest release](https://github.com/NullVoxPopuli/git-mq-ui/releases/latest):
 
-   ```sh
-   pnpm install
-   pnpm start
-   ```
+   | System | File                                                         |
+   | ------ | ------------------------------------------------------------ |
+   | Linux  | `.AppImage` (any distribution), `.deb`, or `.tar.gz`         |
+   | macOS  | `.dmg` or `.zip`, `arm64` for Apple Silicon, `x64` for Intel |
 
-3. Choose a repository that has a `.mq.toml`.
+3. Open the app and choose a repository that has a `.mq.toml`.
 
-To open a repository directly, pass it on the command line:
+On Linux, make the AppImage executable first: `chmod +x git-mq-ui-*.AppImage`.
+
+On macOS, the app has no Developer ID signature yet, so macOS blocks the first launch. After you copy it to Applications, run this once:
 
 ```sh
-pnpm vite build
-pnpm electron . --repo=/path/to/repo
+xattr -dr com.apple.quarantine /Applications/git-mq.app
+```
+
+To open a repository directly, pass it on the command line, for example `./git-mq-ui-*.AppImage --repo=/path/to/repo`.
+
+The app finds `git mq` through the `PATH` of your login shell, also when you open it from a desktop menu or the Dock.
+
+## Run from source
+
+```sh
+pnpm install
+pnpm start                                  # build, then open the app
+pnpm electron . --repo=/path/to/repo        # open a repository directly, after a build
+pnpm package                                # installers for this system, in release/
 ```
 
 The app runs the `git mq` commands in that repository every 2 seconds. It uses the JSON output of `status`, `failures`, `worktree dag`, `stats`, and `doctor`, and it reads the event log and gate logs in `.git/mq/`.
@@ -61,6 +75,8 @@ pnpm test            # app tests in Chrome, against tests/fixtures/demo.json
 pnpm test:electron   # the git-mq bridge, against a real demo repository
 pnpm lint
 ```
+
+To publish a release, push a `v*` tag, for example `git tag v0.1.0 && git push origin v0.1.0`. The Release workflow builds Linux (x64, arm64) and macOS (x64, arm64) and attaches the files to a GitHub release.
 
 `scripts/demo-repo.sh <dir>` makes a repository with git-mq activity in every state. The tests, the fixture, and the screenshots use it:
 

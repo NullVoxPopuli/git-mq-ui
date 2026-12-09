@@ -5,7 +5,7 @@
   "description": "Desktop UI for git-mq",
   "repository": "https://github.com/NullVoxPopuli/git-mq-ui",
   "license": "MIT",
-  "author": "",
+  "author": "NullVoxPopuli",
   "type": "module",
   "imports": {
     "#app/*": "./app/*",
@@ -34,20 +34,8 @@
     "test:ci": "testem ci --port 0",
     "test": "pnpm build:test && pnpm test:ci",
     "lint:types": "tsc --noEmit --runExternalCode",
-    "test:electron": "node --test \"electron/*.test.js\""
-  },
-  "dependencies": {
-    "@embroider/macros": "^1.21.4",
-    "@embroider/router": "^3.0.6",
-    "@glimmer/component": "^2.2.1",
-    "decorator-transforms": "^2.4.0",
-    "ember-modifier": "^4.3.0",
-    "ember-primitives": "^0.66.0",
-    "ember-resources": "^7.1.0",
-    "ember-source": "~7.4.2",
-    "nvp.ui": "^0.18.1",
-    "reactiveweb": "^1.9.4",
-    "tabster": "^8.9.0"
+    "test:electron": "node --test \"electron/*.test.js\"",
+    "package": "vite build && electron-builder"
   },
   "devDependencies": {
     "@babel/core": "^8.1.5",
@@ -58,6 +46,9 @@
     "@ember/test-helpers": "^5.8.1",
     "@ember/test-waiters": "^4.1.2",
     "@embroider/core": "^4.6.11",
+    "@embroider/macros": "^1.21.4",
+    "@embroider/router": "^3.0.6",
+    "@glimmer/component": "^2.2.1",
     "@glint/ember-tsc": "^1.14.5",
     "@glint/template": "^1.11.2",
     "@nullvoxpopuli/ember-vite": "2.3.1",
@@ -67,18 +58,27 @@
     "babel-plugin-debug-macros": "^2.0.1",
     "babel-plugin-ember-template-compilation": "^4.0.2",
     "concurrently": "^9.2.5",
+    "decorator-transforms": "^2.4.0",
     "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
     "ember-content-mapper": "^0.3.2",
+    "ember-modifier": "^4.3.0",
+    "ember-primitives": "^0.66.0",
     "ember-qunit": "^9.3.0",
+    "ember-resources": "^7.1.0",
     "ember-scoped-css": "^3.5.4",
+    "ember-source": "~7.4.2",
     "eslint": "^10.16.0",
     "globals": "^17.15.0",
+    "nvp.ui": "^0.18.1",
     "playwright-core": "^1.65.2",
     "prettier": "^3.10.2",
     "prettier-plugin-ember-template-tag": "^2.1.8",
     "qunit": "^3.0.0",
     "qunit-dom": "3.5.0",
     "qunit-theme-ember": "^1.0.0",
+    "reactiveweb": "^1.9.4",
+    "tabster": "^8.9.0",
     "testem": "3.17.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.4.2",
@@ -91,5 +91,7 @@
     "edition": "octane"
   },
   "packageManager": "pnpm@12.23.0",
-  "main": "electron/main.js"
+  "main": "electron/main.js",
+  "homepage": "https://github.com/NullVoxPopuli/git-mq-ui",
+  "desktopName": "git-mq-ui.desktop"
 }

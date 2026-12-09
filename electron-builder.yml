@@ -1,0 +1,28 @@
+appId: com.nullvoxpopuli.git-mq-ui
+productName: git-mq
+artifactName: git-mq-ui-${version}-${os}-${arch}.${ext}
+directories:
+  output: release
+files:
+  - package.json
+  - dist/**
+  - electron/**
+  - "!electron/*.test.js"
+  - "!electron/*.d.ts"
+  - "!**/*.map"
+publish: null
+linux:
+  category: Development
+  target:
+    - AppImage
+    - deb
+    - tar.gz
+  maintainer: NullVoxPopuli
+  syncDesktopName: true
+mac:
+  category: public.app-category.developer-tools
+  target:
+    - dmg
+    - zip
+  # Ad-hoc signature: Apple Silicon refuses to run unsigned apps. There is no Developer ID yet.
+  identity: "-"
