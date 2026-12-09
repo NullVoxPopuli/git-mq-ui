@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request: {}
+
+concurrency:
+  group: ci-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+
+jobs:
+  lint:
+    name: "Lints"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: wyvox/action-setup-pnpm@v3
+      - run: pnpm lint
+  test:
+    name: "Tests"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: wyvox/action-setup-pnpm@v3
+      - run: pnpm test
+  bridge:
+    name: "Bridge (real git-mq)"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: wyvox/action-setup-pnpm@v3
+      - id: git-mq
+        run: echo "sha=$(git ls-remote https://github.com/stefanpenner/git-mq HEAD | cut -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/git-mq
+          key: git-mq-${{ runner.os }}-${{ steps.git-mq.outputs.sha }}
+      - run: command -v git-mq || cargo install --git https://github.com/stefanpenner/git-mq --rev ${{ steps.git-mq.outputs.sha }} --no-default-features --locked
+      - run: |
+          git config --global user.name "CI"
+          git config --global user.email "ci@example.com"
+      - run: pnpm test:electron

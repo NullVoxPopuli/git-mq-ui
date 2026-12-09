@@ -1,0 +1,925 @@
+{
+  "snapshot": {
+    "repo": "/home/me/acme",
+    "takenAt": 1796822045,
+    "status": {
+      "value": {
+        "active_batch": null,
+        "behind_target": 0,
+        "counts": {
+          "landed": 5,
+          "quarantined": 2,
+          "queued": 4,
+          "testing": 0
+        },
+        "daemon_pid": null,
+        "items": [
+          {
+            "after": [],
+            "branch": "feat-search",
+            "finished_at": 1796822043,
+            "id": "feat-search-0e157f39",
+            "landed_sha": "0e157f39087b9807d53df69f5487fc1f25ca7821",
+            "priority": "normal",
+            "ref_name": "refs/mq/queue/feat-search-0e157f39",
+            "sha": "0e157f39087b9807d53df69f5487fc1f25ca7821",
+            "slug": "feat-search",
+            "state": {
+              "state": "landed"
+            },
+            "submitted_at": 1796822043,
+            "submitted_by": "codex-1",
+            "title": "Add search",
+            "verify_secs": 0.051950729
+          },
+          {
+            "after": [],
+            "branch": "bump-version",
+            "finished_at": 1796822043,
+            "id": "bump-version-94b3c0a4",
+            "landed_sha": "56f469d41069a77b2d35aadd5565f691ddad604e",
+            "priority": "normal",
+            "ref_name": "refs/mq/queue/bump-version-94b3c0a4",
+            "sha": "94b3c0a4405c5e089f41e84cc27a90e9c87708b5",
+            "slug": "bump-version",
+            "state": {
+              "state": "landed"
+            },
+            "submitted_at": 1796822043,
+            "submitted_by": "claude-2",
+            "title": "Bump version to 2",
+            "verify_secs": 0.051850048
+          },
+          {
+            "after": [],
+            "branch": "bump-version-again",
+            "failure_summary": "rebase conflict in src/version.js",
+            "finished_at": 1796822043,
+            "id": "bump-version-again-eca2d078",
+            "priority": "normal",
+            "ref_name": "refs/mq/queue/bump-version-again-eca2d078",
+            "repro_cmd": "git mq wt new fix-bump-version-again --owner agent # cherry-pick eca2d078 onto 56f469d4, then: git mq submit --replaces bump-version-again-eca2d078 --wait",
+            "sha": "eca2d078a309f9136cd0e704d2833747e7ac536f",
+            "slug": "bump-version-again",
+            "state": {
+              "reason": "rebase_conflict",
+              "state": "quarantined"
+            },
+            "submitted_at": 1796822043,
+            "submitted_by": "codex-3",
+            "title": "Bump version to 3"
+          },
+          {
+            "after": [],
+            "branch": "feat-auth",
+            "finished_at": 1796822044,
+            "id": "feat-auth-ede7bc23",
+            "landed_sha": "2ce302e64259f70e2c1a34f565d66d54ea3f2e68",
+            "priority": "normal",
+            "ref_name": "refs/mq/queue/feat-auth-ede7bc23",
+            "sha": "ede7bc23f3afce0ced9b802c48ab1a503338e17b",
+            "slug": "feat-auth",
+            "state": {
+              "state": "landed"
+            },
+            "submitted_at": 1796822043,
+            "submitted_by": "claude-4",
+            "title": "Add login helper",
+            "verify_secs": 0.052400735
+          },
+          {
+            "after": [],
+            "branch": "feat-cache",
+            "finished_at": 1796822044,
+            "id": "feat-cache-1fa5c8ab",
+            "landed_sha": "2ce302e64259f70e2c1a34f565d66d54ea3f2e68",
+            "priority": "normal",
+            "ref_name": "refs/mq/queue/feat-cache-1fa5c8ab",
+            "sha": "1fa5c8ab7cc0fc4617ed97953180c05602bdf098",
+            "slug": "feat-cache",
+            "state": {
+              "state": "landed"
+            },
+            "submitted_at": 1796822044,
+            "submitted_by": "codex-5",
+            "title": "Add cache",
+            "verify_secs": 0.052400735
+          },
+          {
+            "after": [],
+            "branch": "fix-typo",
+            "finished_at": 1796822044,
+            "id": "fix-typo-f5ade65a",
+            "landed_sha": "80d33da637fb1a84c5c5de9a6b0e9c391ea2bc33",
+            "priority": "normal",
+            "ref_name": "refs/mq/queue/fix-typo-f5ade65a",
+            "sha": "f5ade65ae4befc0c9529432713b423be40b876e8",
+            "slug": "fix-typo",
+            "state": {
+              "state": "landed"
+            },
+            "submitted_at": 1796822044,
+            "submitted_by": "claude-6",
+            "title": "Fix title typo",
+            "verify_secs": 0.052024647
+          },
+          {
+            "after": [],
+            "branch": "feat-metrics",
+            "failure_summary": "gate 'test' failed with exit code 3",
+            "finished_at": 1796822044,
+            "id": "feat-metrics-b91b98c7",
+            "priority": "normal",
+            "ref_name": "refs/mq/queue/feat-metrics-b91b98c7",
+            "repro_cmd": "git mq wt new fix-feat-metrics --owner agent # cherry-pick b91b98c7 onto 2ce302e6, then: git mq submit --replaces feat-metrics-b91b98c7 --wait",
+            "sha": "b91b98c7ef8cf16f6120c85a469a99da6e893605",
+            "slug": "feat-metrics",
+            "state": {
+              "reason": "gate_failed",
+              "state": "quarantined"
+            },
+            "submitted_at": 1796822044,
+            "submitted_by": "claude-7",
+            "title": "Add metrics counter"
+          },
+          {
+            "after": [],
+            "branch": "feat-export",
+            "id": "feat-export-ac10c7a8",
+            "priority": "normal",
+            "ref_name": "refs/mq/queue/feat-export-ac10c7a8",
+            "sha": "ac10c7a86ed106455bd0fc1d02f6cc2a10ca7c38",
+            "slug": "feat-export",
+            "state": {
+              "state": "queued"
+            },
+            "submitted_at": 1796822044,
+            "submitted_by": "claude-11",
+            "title": "Add CSV export"
+          },
+          {
+            "after": [],
+            "branch": "feat-import",
+            "id": "feat-import-0f0788e0",
+            "priority": "normal",
+            "ref_name": "refs/mq/queue/feat-import-0f0788e0",
+            "sha": "0f0788e007f4791cb91509e0892ff9617de6a831",
+            "slug": "feat-import",
+            "state": {
+              "state": "queued"
+            },
+            "submitted_at": 1796822044,
+            "submitted_by": "codex-12",
+            "title": "Add CSV import"
+          },
+          {
+            "after": [],
+            "branch": "feat-backoff",
+            "id": "feat-backoff-4d60aa55",
+            "priority": "normal",
+            "ref_name": "refs/mq/queue/feat-backoff-4d60aa55",
+            "sha": "4d60aa5521b786ce6c16449aa7f01b96426a6807",
+            "slug": "feat-backoff",
+            "state": {
+              "state": "queued"
+            },
+            "submitted_at": 1796822044,
+            "submitted_by": "claude-13",
+            "title": "Add retry backoff"
+          },
+          {
+            "after": [],
+            "branch": "feat-docs",
+            "id": "feat-docs-5bd0ea96",
+            "priority": "normal",
+            "ref_name": "refs/mq/queue/feat-docs-5bd0ea96",
+            "sha": "5bd0ea96232b3a6937d6b088d7cab3a174c28a95",
+            "slug": "feat-docs",
+            "state": {
+              "state": "queued"
+            },
+            "submitted_at": 1796822045,
+            "submitted_by": "codex-14",
+            "title": "Document the API"
+          }
+        ],
+        "next_action": "4 item(s) queued. Run `git mq drain --once` or start the daemon.",
+        "paused": false,
+        "repo": "app",
+        "stats": {
+          "active_landed_per_hr": 300,
+          "avg_batch_size": 2.3333333333333335,
+          "avg_queue_wait_secs": 0.14285714285714285,
+          "avg_verify_secs": 0.0521253788,
+          "batches_total": 3,
+          "conflict_count": 1,
+          "conflict_rate": 0.14285714285714285,
+          "consecutive_failures": 2,
+          "effective_batch_size": 4,
+          "failure_rate": 0.2857142857142857,
+          "gate_failure_count": 1,
+          "gate_failure_rate": 0.14285714285714285,
+          "landed": 5,
+          "landed_per_hr": 300,
+          "peak_1h_landed": 5,
+          "quarantined": 2,
+          "queue_depth": 4,
+          "queued": 4,
+          "testing": 0,
+          "total_submitted": 11,
+          "verify_latency": {
+            "avg_secs": 0.0521253788,
+            "count": 5,
+            "max_secs": 0.052400735,
+            "min_secs": 0.051850048,
+            "p50_secs": 0.052024647,
+            "p95_secs": 0.052400735,
+            "p99_secs": 0.052400735
+          },
+          "wait_latency": {
+            "avg_secs": 0.14285714285714285,
+            "count": 7,
+            "max_secs": 1,
+            "min_secs": 0,
+            "p50_secs": 0,
+            "p95_secs": 0.6999999999999993,
+            "p99_secs": 0.9399999999999995
+          }
+        },
+        "target_branch": "main",
+        "target_sha": "80d33da637fb1a84c5c5de9a6b0e9c391ea2bc33"
+      }
+    },
+    "failures": {
+      "value": [
+        {
+          "schema_version": 1,
+          "kind": "quarantined",
+          "item_id": "feat-metrics-b91b98c7",
+          "slug": "feat-metrics",
+          "sha": "b91b98c7ef8cf16f6120c85a469a99da6e893605",
+          "base_sha": "2ce302e64259f70e2c1a34f565d66d54ea3f2e68",
+          "reason": "gate_failed",
+          "gate": "test",
+          "exit_code": 3,
+          "summary": "gate 'test' failed with exit code 3",
+          "tail": "[git-mq] gate 'test' attempt 1/1: ./check.sh\nsrc/metrics.js\nFAIL: found BROKEN marker\n[git-mq] gate 'test' attempt 1/1: ./check.sh\nall checks passed\n[git-mq] gate 'test' attempt 1/1: ./check.sh\nsrc/metrics.js\nFAIL: found BROKEN marker\n[git-mq] gate 'test' attempt 1/1: ./check.sh\nsrc/metrics.js\nFAIL: found BROKEN marker\n",
+          "retry_command": "git mq wt new fix-feat-metrics --owner agent # cherry-pick b91b98c7 onto 2ce302e6, then: git mq submit --replaces feat-metrics-b91b98c7 --wait",
+          "next_action": "Fix failing gate 'test' and run `git mq submit`.",
+          "log_path": "/home/me/acme/.git/mq/logs/batch-3-test.log",
+          "failed_ref": "refs/mq/failed/feat-metrics-b91b98c7",
+          "submitted_by": "claude-7",
+          "branch": "feat-metrics",
+          "timestamp": 1796822044
+        },
+        {
+          "schema_version": 1,
+          "kind": "quarantined",
+          "item_id": "bump-version-again-eca2d078",
+          "slug": "bump-version-again",
+          "sha": "eca2d078a309f9136cd0e704d2833747e7ac536f",
+          "base_sha": "56f469d41069a77b2d35aadd5565f691ddad604e",
+          "reason": "rebase_conflict",
+          "gate": "rebase",
+          "exit_code": null,
+          "summary": "rebase conflict in src/version.js",
+          "tail": "error: could not apply eca2d07... Bump version to 3\nhint: After resolving the conflicts, mark them with\nhint: \"git add/rm <pathspec>\", then run\nhint: \"git cherry-pick --continue\".\nhint: You can instead skip this commit with \"git cherry-pick --skip\".\nhint: To abort and get back to the state before \"git cherry-pick\",\nhint: run \"git cherry-pick --abort\".\n",
+          "retry_command": "git mq wt new fix-bump-version-again --owner agent # cherry-pick eca2d078 onto 56f469d4, then: git mq submit --replaces bump-version-again-eca2d078 --wait",
+          "next_action": "Resolve rebase conflict on 56f469d4 and re-submit with `git mq submit`.",
+          "log_path": "",
+          "failed_ref": "refs/mq/failed/bump-version-again-eca2d078",
+          "submitted_by": "codex-3",
+          "branch": "bump-version-again",
+          "timestamp": 1796822043
+        }
+      ]
+    },
+    "worktrees": {
+      "value": {
+        "nodes": [
+          {
+            "name": "api",
+            "state": "active",
+            "landed": false,
+            "archived": false,
+            "path": "/home/me/acme/.worktrees/api",
+            "branch": "wt/api",
+            "from": [],
+            "deps": [],
+            "dependents": [
+              "api-client"
+            ],
+            "owner": "claude-8",
+            "expires_at": 1796908444,
+            "expired": false
+          },
+          {
+            "name": "api-client",
+            "state": "active",
+            "landed": false,
+            "archived": false,
+            "path": "/home/me/acme/.worktrees/api-client",
+            "branch": "wt/api-client",
+            "from": [
+              "api"
+            ],
+            "deps": [
+              "api"
+            ],
+            "dependents": [],
+            "owner": "claude-9",
+            "expires_at": 1796908444,
+            "expired": false
+          },
+          {
+            "name": "docs",
+            "state": "active",
+            "landed": false,
+            "archived": false,
+            "path": "/home/me/acme/.worktrees/docs",
+            "branch": "wt/docs",
+            "from": [],
+            "deps": [],
+            "dependents": [],
+            "owner": "codex-10",
+            "expires_at": 1796908444,
+            "expired": false
+          }
+        ],
+        "edges": [
+          {
+            "from": "api",
+            "to": "api-client"
+          }
+        ],
+        "claimable": [],
+        "ready": [
+          "api",
+          "docs"
+        ]
+      }
+    },
+    "stats": {
+      "value": {
+        "active_landed_per_hr": 300,
+        "avg_batch_size": 2.3333333333333335,
+        "avg_queue_wait_secs": 0.14285714285714285,
+        "avg_verify_secs": 0.0521253788,
+        "batches_total": 3,
+        "conflict_count": 1,
+        "conflict_rate": 0.14285714285714285,
+        "consecutive_failures": 2,
+        "effective_batch_size": 4,
+        "failure_rate": 0.2857142857142857,
+        "gate_failure_count": 1,
+        "gate_failure_rate": 0.14285714285714285,
+        "golden_signals": {
+          "errors": {
+            "bisects": 2,
+            "conflict_count": 1,
+            "conflict_rate": 0.14285714285714285,
+            "failure_rate": 0.2857142857142857,
+            "fixes_completed": 0,
+            "fixes_dispatched": 0,
+            "fixes_failed": 0,
+            "gate_failure_count": 1,
+            "gate_failure_rate": 0.14285714285714285,
+            "quarantined": 2
+          },
+          "latency": {
+            "queue_wait_secs": {
+              "avg_secs": 0.14285714285714285,
+              "count": 7,
+              "max_secs": 1,
+              "min_secs": 0,
+              "p50_secs": 0,
+              "p95_secs": 0.6999999999999993,
+              "p99_secs": 0.9399999999999995
+            },
+            "verify_secs": {
+              "avg_secs": 0.0521253788,
+              "count": 5,
+              "max_secs": 0.052400735,
+              "min_secs": 0.051850048,
+              "p50_secs": 0.052024647,
+              "p95_secs": 0.052400735,
+              "p99_secs": 0.052400735
+            }
+          },
+          "saturation": {
+            "consecutive_failures": 2,
+            "effective_batch_size": 4,
+            "queue_depth": 4,
+            "queued": 4,
+            "testing": 0
+          },
+          "traffic": {
+            "active_landed_per_hr": 300,
+            "avg_batch_size": 2.3333333333333335,
+            "batches": 3,
+            "landed": 5,
+            "landed_per_hr": 300,
+            "peak_1h_landed": 5,
+            "total_submitted": 11
+          }
+        },
+        "history": {
+          "batches": 3,
+          "bisects": 2,
+          "claims": 0,
+          "conflicts": 1,
+          "fixes_completed": 0,
+          "fixes_dispatched": 0,
+          "fixes_failed": 0,
+          "landed": 5,
+          "peak_1h_landed": 5,
+          "quarantined": 2,
+          "repos_count": 1,
+          "stacked_submits": 0,
+          "submits": 11,
+          "verify_latency": {
+            "avg_secs": 0.27913089266666663,
+            "count": 3,
+            "max_secs": 0.523555338,
+            "min_secs": 0.117259844,
+            "p50_secs": 0.196577496,
+            "p95_secs": 0.49085755379999996,
+            "p99_secs": 0.51701578116
+          },
+          "wt_archived": 0,
+          "wt_created": 3,
+          "wt_pruned": 0,
+          "wt_reaped": 0,
+          "wt_stacked": 1
+        },
+        "landed": 5,
+        "landed_per_hr": 300,
+        "peak_1h_landed": 5,
+        "quarantined": 2,
+        "queue_depth": 4,
+        "queued": 4,
+        "testing": 0,
+        "total_submitted": 11,
+        "verify_latency": {
+          "avg_secs": 0.0521253788,
+          "count": 5,
+          "max_secs": 0.052400735,
+          "min_secs": 0.051850048,
+          "p50_secs": 0.052024647,
+          "p95_secs": 0.052400735,
+          "p99_secs": 0.052400735
+        },
+        "wait_latency": {
+          "avg_secs": 0.14285714285714285,
+          "count": 7,
+          "max_secs": 1,
+          "min_secs": 0,
+          "p50_secs": 0,
+          "p95_secs": 0.6999999999999993,
+          "p99_secs": 0.9399999999999995
+        }
+      }
+    },
+    "globalStats": {
+      "value": {
+        "repos_count": 1,
+        "submits": 82,
+        "stacked_submits": 0,
+        "batches": 26,
+        "landed": 40,
+        "quarantined": 21,
+        "conflicts": 7,
+        "bisects": 16,
+        "claims": 0,
+        "fixes_dispatched": 0,
+        "fixes_completed": 0,
+        "fixes_failed": 0,
+        "wt_created": 24,
+        "wt_stacked": 8,
+        "wt_pruned": 0,
+        "wt_archived": 0,
+        "wt_reaped": 0,
+        "peak_1h_landed": 40,
+        "verify_latency": {
+          "count": 26,
+          "min_secs": 0.112077298,
+          "p50_secs": 2.0839255855000003,
+          "p95_secs": 10.461300674,
+          "p99_secs": 13.543425957750001,
+          "max_secs": 14.559674404,
+          "avg_secs": 2.790440633423077
+        }
+      }
+    },
+    "doctor": {
+      "value": {
+        "common_dir": "/home/me/acme/.git",
+        "config_source": "TrustedTargetCommit(\"80d33da637fb1a84c5c5de9a6b0e9c391ea2bc33\")",
+        "direct_push_policy": "block",
+        "gates_count": 2,
+        "ok": true,
+        "paused": false,
+        "pre_commit_hook": "installed",
+        "pre_commit_hook_path": "/home/me/acme/.git/hooks/pre-commit",
+        "pre_push_hook": "installed",
+        "pre_push_hook_path": "/home/me/acme/.git/hooks/pre-push",
+        "remote": "origin",
+        "repo_root": "/home/me/acme",
+        "target_branch": "main",
+        "target_sha": "80d33da637fb1a84c5c5de9a6b0e9c391ea2bc33",
+        "trusted_config_on_target": true,
+        "worktree_exists": true
+      }
+    },
+    "events": [
+      {
+        "ts": 1796822045,
+        "kind": "submitted",
+        "item_id": "feat-docs-5bd0ea96",
+        "sha": "5bd0ea96232b3a6937d6b088d7cab3a174c28a95",
+        "detail": "priority=normal"
+      },
+      {
+        "ts": 1796822044,
+        "kind": "submitted",
+        "item_id": "feat-backoff-4d60aa55",
+        "sha": "4d60aa5521b786ce6c16449aa7f01b96426a6807",
+        "detail": "priority=normal"
+      },
+      {
+        "ts": 1796822044,
+        "kind": "submitted",
+        "item_id": "feat-import-0f0788e0",
+        "sha": "0f0788e007f4791cb91509e0892ff9617de6a831",
+        "detail": "priority=normal"
+      },
+      {
+        "ts": 1796822044,
+        "kind": "submitted",
+        "item_id": "feat-export-ac10c7a8",
+        "sha": "ac10c7a86ed106455bd0fc1d02f6cc2a10ca7c38",
+        "detail": "priority=normal"
+      },
+      {
+        "ts": 1796822044,
+        "kind": "wt_new",
+        "item_id": "docs",
+        "sha": "80d33da637fb1a84c5c5de9a6b0e9c391ea2bc33",
+        "detail": "path=/home/me/acme/.worktrees/docs ttl=86400s"
+      },
+      {
+        "ts": 1796822044,
+        "kind": "wt_new",
+        "item_id": "api-client",
+        "sha": "80d33da637fb1a84c5c5de9a6b0e9c391ea2bc33",
+        "detail": "path=/home/me/acme/.worktrees/api-client ttl=86400s"
+      },
+      {
+        "ts": 1796822044,
+        "kind": "wt_new",
+        "item_id": "api",
+        "sha": "80d33da637fb1a84c5c5de9a6b0e9c391ea2bc33",
+        "detail": "path=/home/me/acme/.worktrees/api ttl=86400s"
+      },
+      {
+        "ts": 1796822044,
+        "kind": "quarantined",
+        "item_id": "feat-metrics-b91b98c7",
+        "batch_number": 3,
+        "sha": "b91b98c7ef8cf16f6120c85a469a99da6e893605",
+        "detail": "gate_failed: gate 'test' failed with exit code 3"
+      },
+      {
+        "ts": 1796822044,
+        "kind": "landed",
+        "item_id": "fix-typo-f5ade65a",
+        "batch_number": 3,
+        "sha": "80d33da637fb1a84c5c5de9a6b0e9c391ea2bc33",
+        "duration_secs": 0.052024647
+      },
+      {
+        "ts": 1796822044,
+        "kind": "landed",
+        "item_id": "feat-cache-1fa5c8ab",
+        "batch_number": 3,
+        "sha": "2ce302e64259f70e2c1a34f565d66d54ea3f2e68",
+        "duration_secs": 0.052400735
+      },
+      {
+        "ts": 1796822044,
+        "kind": "landed",
+        "item_id": "feat-auth-ede7bc23",
+        "batch_number": 3,
+        "sha": "2ce302e64259f70e2c1a34f565d66d54ea3f2e68",
+        "duration_secs": 0.052400735
+      },
+      {
+        "ts": 1796822044,
+        "kind": "submitted",
+        "item_id": "feat-metrics-b91b98c7",
+        "sha": "b91b98c7ef8cf16f6120c85a469a99da6e893605",
+        "detail": "priority=normal"
+      },
+      {
+        "ts": 1796822044,
+        "kind": "submitted",
+        "item_id": "fix-typo-f5ade65a",
+        "sha": "f5ade65ae4befc0c9529432713b423be40b876e8",
+        "detail": "priority=normal"
+      },
+      {
+        "ts": 1796822044,
+        "kind": "submitted",
+        "item_id": "feat-cache-1fa5c8ab",
+        "sha": "1fa5c8ab7cc0fc4617ed97953180c05602bdf098",
+        "detail": "priority=normal"
+      },
+      {
+        "ts": 1796822043,
+        "kind": "submitted",
+        "item_id": "feat-auth-ede7bc23",
+        "sha": "ede7bc23f3afce0ced9b802c48ab1a503338e17b",
+        "detail": "priority=normal"
+      },
+      {
+        "ts": 1796822043,
+        "kind": "quarantined",
+        "item_id": "bump-version-again-eca2d078",
+        "batch_number": 2,
+        "sha": "eca2d078a309f9136cd0e704d2833747e7ac536f",
+        "detail": "rebase_conflict: rebase conflict in src/version.js"
+      },
+      {
+        "ts": 1796822043,
+        "kind": "landed",
+        "item_id": "bump-version-94b3c0a4",
+        "batch_number": 2,
+        "sha": "56f469d41069a77b2d35aadd5565f691ddad604e",
+        "duration_secs": 0.051850048
+      },
+      {
+        "ts": 1796822043,
+        "kind": "submitted",
+        "item_id": "bump-version-again-eca2d078",
+        "sha": "eca2d078a309f9136cd0e704d2833747e7ac536f",
+        "detail": "priority=normal"
+      },
+      {
+        "ts": 1796822043,
+        "kind": "submitted",
+        "item_id": "bump-version-94b3c0a4",
+        "sha": "94b3c0a4405c5e089f41e84cc27a90e9c87708b5",
+        "detail": "priority=normal"
+      },
+      {
+        "ts": 1796822043,
+        "kind": "landed",
+        "item_id": "feat-search-0e157f39",
+        "batch_number": 1,
+        "sha": "0e157f39087b9807d53df69f5487fc1f25ca7821",
+        "duration_secs": 0.051950729
+      },
+      {
+        "ts": 1796822043,
+        "kind": "submitted",
+        "item_id": "feat-search-0e157f39",
+        "sha": "0e157f39087b9807d53df69f5487fc1f25ca7821",
+        "detail": "priority=normal"
+      }
+    ],
+    "batches": [
+      {
+        "number": 3,
+        "finishedAt": 1796822044,
+        "size": 4,
+        "landed": 3,
+        "quarantined": 1,
+        "conflicts": 0,
+        "bisects": 1,
+        "verifySecs": 0.523555338,
+        "items": [
+          {
+            "id": "feat-auth-ede7bc23",
+            "outcome": "landed",
+            "sha": "2ce302e64259f70e2c1a34f565d66d54ea3f2e68"
+          },
+          {
+            "id": "feat-cache-1fa5c8ab",
+            "outcome": "landed",
+            "sha": "2ce302e64259f70e2c1a34f565d66d54ea3f2e68"
+          },
+          {
+            "id": "fix-typo-f5ade65a",
+            "outcome": "landed",
+            "sha": "80d33da637fb1a84c5c5de9a6b0e9c391ea2bc33"
+          },
+          {
+            "id": "feat-metrics-b91b98c7",
+            "outcome": "quarantined",
+            "sha": "b91b98c7ef8cf16f6120c85a469a99da6e893605",
+            "detail": "gate_failed: gate 'test' failed with exit code 3"
+          }
+        ],
+        "logs": [
+          {
+            "gate": "lint",
+            "path": "/home/me/acme/.git/mq/logs/batch-3-lint.log"
+          },
+          {
+            "gate": "test",
+            "path": "/home/me/acme/.git/mq/logs/batch-3-test.log"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "finishedAt": 1796822043,
+        "size": 2,
+        "landed": 1,
+        "quarantined": 1,
+        "conflicts": 1,
+        "bisects": 1,
+        "verifySecs": 0.196577496,
+        "items": [
+          {
+            "id": "bump-version-94b3c0a4",
+            "outcome": "landed",
+            "sha": "56f469d41069a77b2d35aadd5565f691ddad604e"
+          },
+          {
+            "id": "bump-version-again-eca2d078",
+            "outcome": "quarantined",
+            "sha": "eca2d078a309f9136cd0e704d2833747e7ac536f",
+            "detail": "rebase_conflict: rebase conflict in src/version.js"
+          }
+        ],
+        "logs": [
+          {
+            "gate": "lint",
+            "path": "/home/me/acme/.git/mq/logs/batch-2-lint.log"
+          },
+          {
+            "gate": "test",
+            "path": "/home/me/acme/.git/mq/logs/batch-2-test.log"
+          }
+        ]
+      },
+      {
+        "number": 1,
+        "finishedAt": 1796822043,
+        "size": 1,
+        "landed": 1,
+        "quarantined": 0,
+        "conflicts": 0,
+        "bisects": 0,
+        "verifySecs": 0.117259844,
+        "items": [
+          {
+            "id": "feat-search-0e157f39",
+            "outcome": "landed",
+            "sha": "0e157f39087b9807d53df69f5487fc1f25ca7821"
+          }
+        ],
+        "logs": [
+          {
+            "gate": "lint",
+            "path": "/home/me/acme/.git/mq/logs/batch-1-lint.log"
+          },
+          {
+            "gate": "test",
+            "path": "/home/me/acme/.git/mq/logs/batch-1-test.log"
+          }
+        ]
+      }
+    ],
+    "lastBisectTree": {
+      "items": [
+        "feat-auth-ede7bc23",
+        "feat-cache-1fa5c8ab",
+        "feat-metrics-b91b98c7",
+        "fix-typo-f5ade65a"
+      ],
+      "outcome": "bisected",
+      "children": [
+        {
+          "items": [
+            "feat-auth-ede7bc23",
+            "feat-cache-1fa5c8ab"
+          ],
+          "outcome": "landed",
+          "children": []
+        },
+        {
+          "items": [
+            "feat-metrics-b91b98c7",
+            "fix-typo-f5ade65a"
+          ],
+          "outcome": "bisected",
+          "children": [
+            {
+              "items": [
+                "feat-metrics-b91b98c7"
+              ],
+              "outcome": "quarantined",
+              "children": []
+            },
+            {
+              "items": [
+                "fix-typo-f5ade65a"
+              ],
+              "outcome": "landed",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "commits": {
+    "0e157f39087b9807d53df69f5487fc1f25ca7821": {
+      "sha": "0e157f39087b9807d53df69f5487fc1f25ca7821",
+      "author": "Demo Agent <demo@example.com>",
+      "date": "2026-12-09T08:14:03-05:00",
+      "message": "Add search",
+      "stat": " src/search.js | 1 +\n 1 file changed, 1 insertion(+)"
+    },
+    "94b3c0a4405c5e089f41e84cc27a90e9c87708b5": {
+      "sha": "94b3c0a4405c5e089f41e84cc27a90e9c87708b5",
+      "author": "Demo Agent <demo@example.com>",
+      "date": "2026-12-09T08:14:03-05:00",
+      "message": "Bump version to 2",
+      "stat": " src/version.js | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+    },
+    "eca2d078a309f9136cd0e704d2833747e7ac536f": {
+      "sha": "eca2d078a309f9136cd0e704d2833747e7ac536f",
+      "author": "Demo Agent <demo@example.com>",
+      "date": "2026-12-09T08:14:03-05:00",
+      "message": "Bump version to 3",
+      "stat": " src/version.js | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+    },
+    "ede7bc23f3afce0ced9b802c48ab1a503338e17b": {
+      "sha": "ede7bc23f3afce0ced9b802c48ab1a503338e17b",
+      "author": "Demo Agent <demo@example.com>",
+      "date": "2026-12-09T08:14:03-05:00",
+      "message": "Add login helper",
+      "stat": " src/auth.js | 1 +\n 1 file changed, 1 insertion(+)"
+    },
+    "1fa5c8ab7cc0fc4617ed97953180c05602bdf098": {
+      "sha": "1fa5c8ab7cc0fc4617ed97953180c05602bdf098",
+      "author": "Demo Agent <demo@example.com>",
+      "date": "2026-12-09T08:14:03-05:00",
+      "message": "Add cache",
+      "stat": " src/cache.js | 1 +\n 1 file changed, 1 insertion(+)"
+    },
+    "f5ade65ae4befc0c9529432713b423be40b876e8": {
+      "sha": "f5ade65ae4befc0c9529432713b423be40b876e8",
+      "author": "Demo Agent <demo@example.com>",
+      "date": "2026-12-09T08:14:03-05:00",
+      "message": "Fix title typo",
+      "stat": " src/readme.js | 1 +\n 1 file changed, 1 insertion(+)"
+    },
+    "b91b98c7ef8cf16f6120c85a469a99da6e893605": {
+      "sha": "b91b98c7ef8cf16f6120c85a469a99da6e893605",
+      "author": "Demo Agent <demo@example.com>",
+      "date": "2026-12-09T08:14:03-05:00",
+      "message": "Add metrics counter",
+      "stat": " src/metrics.js | 1 +\n 1 file changed, 1 insertion(+)"
+    },
+    "ac10c7a86ed106455bd0fc1d02f6cc2a10ca7c38": {
+      "sha": "ac10c7a86ed106455bd0fc1d02f6cc2a10ca7c38",
+      "author": "Demo Agent <demo@example.com>",
+      "date": "2026-12-09T08:14:04-05:00",
+      "message": "Add CSV export",
+      "stat": " src/export.js | 1 +\n 1 file changed, 1 insertion(+)"
+    },
+    "0f0788e007f4791cb91509e0892ff9617de6a831": {
+      "sha": "0f0788e007f4791cb91509e0892ff9617de6a831",
+      "author": "Demo Agent <demo@example.com>",
+      "date": "2026-12-09T08:14:04-05:00",
+      "message": "Add CSV import",
+      "stat": " src/import.js | 1 +\n 1 file changed, 1 insertion(+)"
+    },
+    "4d60aa5521b786ce6c16449aa7f01b96426a6807": {
+      "sha": "4d60aa5521b786ce6c16449aa7f01b96426a6807",
+      "author": "Demo Agent <demo@example.com>",
+      "date": "2026-12-09T08:14:04-05:00",
+      "message": "Add retry backoff",
+      "stat": " src/backoff.js | 1 +\n 1 file changed, 1 insertion(+)"
+    },
+    "5bd0ea96232b3a6937d6b088d7cab3a174c28a95": {
+      "sha": "5bd0ea96232b3a6937d6b088d7cab3a174c28a95",
+      "author": "Demo Agent <demo@example.com>",
+      "date": "2026-12-09T08:14:04-05:00",
+      "message": "Document the API",
+      "stat": " src/docs.js | 1 +\n 1 file changed, 1 insertion(+)"
+    }
+  },
+  "logs": {
+    "/home/me/acme/.git/mq/logs/batch-3-lint.log": "[git-mq] gate 'lint' attempt 1/1: sh -c 'sleep 0'\n[git-mq] gate 'lint' attempt 1/1: sh -c 'sleep 0'\n[git-mq] gate 'lint' attempt 1/1: sh -c 'sleep 0'\n[git-mq] gate 'lint' attempt 1/1: sh -c 'sleep 0'\n[git-mq] gate 'lint' attempt 1/1: sh -c 'sleep 0'\n",
+    "/home/me/acme/.git/mq/logs/batch-3-test.log": "[git-mq] gate 'test' attempt 1/1: ./check.sh\nsrc/metrics.js\nFAIL: found BROKEN marker\n[git-mq] gate 'test' attempt 1/1: ./check.sh\nall checks passed\n[git-mq] gate 'test' attempt 1/1: ./check.sh\nsrc/metrics.js\nFAIL: found BROKEN marker\n[git-mq] gate 'test' attempt 1/1: ./check.sh\nsrc/metrics.js\nFAIL: found BROKEN marker\n[git-mq] gate 'test' attempt 1/1: ./check.sh\nall checks passed\n",
+    "/home/me/acme/.git/mq/logs/batch-2-lint.log": "[git-mq] gate 'lint' attempt 1/1: sh -c 'sleep 0'\n",
+    "/home/me/acme/.git/mq/logs/batch-2-test.log": "[git-mq] gate 'test' attempt 1/1: ./check.sh\nall checks passed\n",
+    "/home/me/acme/.git/mq/logs/batch-1-lint.log": "[git-mq] gate 'lint' attempt 1/1: sh -c 'sleep 0'\n",
+    "/home/me/acme/.git/mq/logs/batch-1-test.log": "[git-mq] gate 'test' attempt 1/1: ./check.sh\nall checks passed\n"
+  }
+}
