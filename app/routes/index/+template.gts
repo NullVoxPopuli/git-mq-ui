@@ -1,8 +1,8 @@
-import { BisectTree } from "#components/bisect-tree.gts";
 import { MqAction } from "#components/mq-action.gts";
+import { BisectFlow, QueueFlow } from "#components/queue-flow.gts";
 import { Stat } from "#components/stat.gts";
 import { StateBadge } from "#components/state-badge.gts";
-import { ago, seconds, shortSha } from "#utils/format.ts";
+import { ago, shortSha } from "#utils/format.ts";
 
 import type { TOC } from "@ember/component/template-only";
 import type { Snapshot } from "#app/bridge.ts";
@@ -24,6 +24,17 @@ const recentFailures = (snapshot: Snapshot) => snapshot.failures.value?.slice(0,
           <span class="next__label">Next</span>
           {{status.next_action}}
         </p>
+
+        {{#if status.active_batch}}
+          <p class="muted">
+            Batch #{{status.active_batch.batch_number}}
+            started
+            {{ago status.active_batch.started_at snapshot.takenAt}}
+            on
+            <code>{{shortSha status.active_batch.base_sha}}</code>.
+          </p>
+        {{/if}}
+        <QueueFlow @snapshot={{snapshot}} />
 
         <div class="tiles">
           <Stat @label="Queued" @value={{status.counts.queued}} />
@@ -50,45 +61,9 @@ const recentFailures = (snapshot: Snapshot) => snapshot.failures.value?.slice(0,
           <p class="paused" role="status">The queue is paused. Submits still enqueue.</p>
         {{/if}}
 
-        <h2>Active batch</h2>
-        {{#if status.active_batch}}
-          {{#let status.active_batch as |batch|}}
-            <section class="batch surface" aria-label="Batch {{batch.batch_number}}">
-              <p>
-                Batch #{{batch.batch_number}}, started
-                {{ago batch.started_at snapshot.takenAt}}
-                on
-                <code>{{shortSha batch.base_sha}}</code>
-              </p>
-              <ul class="gates">
-                {{#each batch.gates as |gate|}}
-                  <li>
-                    <StateBadge @label={{gate.status}} />
-                    {{gate.name}}
-                    <span class="muted">{{seconds gate.elapsed_secs}}</span>
-                  </li>
-                {{/each}}
-              </ul>
-              {{#if batch.bisect_tree}}
-                <BisectTree @tree={{batch.bisect_tree}} />
-              {{else}}
-                <ul class="items">
-                  {{#each batch.items as |id|}}
-                    <li><a href="/items/{{id}}">{{id}}</a></li>
-                  {{/each}}
-                </ul>
-              {{/if}}
-            </section>
-          {{/let}}
-        {{else}}
-          <p class="muted">No batch is running.</p>
-        {{/if}}
-
         {{#if snapshot.lastBisectTree}}
           <h2>Last bisect</h2>
-          <section class="batch surface" aria-label="Last bisect">
-            <BisectTree @tree={{snapshot.lastBisectTree}} />
-          </section>
+          <BisectFlow @tree={{snapshot.lastBisectTree}} />
         {{/if}}
 
         {{#if snapshot.failures.value.length}}

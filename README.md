@@ -2,7 +2,7 @@
 
 A desktop app that shows the state of a [git-mq](https://github.com/stefanpenner/git-mq) merge queue: queued and landed items, failure cards, bisected batches, stacked worktrees, stats, and health.
 
-![The app drains a queue: the active batch runs its gates, a broken commit is bisected out, and the failure card shows up](docs/demo.gif)
+![A drain on the queue map: the batch runs its gates and bisects out a broken commit, the bisect tree shows the splits, and a click on the failed card opens its failure card](docs/demo.gif)
 
 ## Install
 
@@ -46,18 +46,20 @@ The app runs the `git mq` commands in that repository every 2 seconds. It uses t
 
 ## Pages
 
-| Page      | Shows                                                                                   |
-| --------- | --------------------------------------------------------------------------------------- |
-| Overview  | Counts, the next step from git-mq, the active batch with its gates, and the last bisect |
-| Items     | Every queue item, with sort, filter by state, search, and pages                         |
-| Failures  | The failure cards, with Retry, Claim, and Discard                                       |
-| Batches   | Each drain: what landed, what was quarantined, and the gate logs                        |
-| Worktrees | Leased worktrees, with stacked ones under their parent                                  |
-| Stats     | Traffic, errors, saturation, and latency (`git mq stats`)                               |
-| Health    | Config, hooks, and the push policy (`git mq doctor`)                                    |
-| Events    | The event log, with sort, filter by kind, search, and pages                             |
+| Page      | Shows                                                                           |
+| --------- | ------------------------------------------------------------------------------- |
+| Overview  | The queue map, counts, the next step from git-mq, and the last bisect as a tree |
+| Items     | Every queue item, with sort, filter by state, search, and pages                 |
+| Failures  | The failure cards, with Retry, Claim, and Discard                               |
+| Batches   | Each drain: what landed, what was quarantined, and the gate logs                |
+| Worktrees | Leased worktrees, with stacked ones under their parent                          |
+| Stats     | Traffic, errors, saturation, and latency (`git mq stats`)                       |
+| Health    | Config, hooks, and the push policy (`git mq doctor`)                            |
+| Events    | The event log, with sort, filter by kind, search, and pages                     |
 
 The header has Pause or Resume, and the Overview has Drain once (`git mq drain --once --push`).
+
+The queue map shows the queue left to right: worktrees, queued items, the running batch with its gates, recent results, and the target branch. A stacked worktree is indented under its parent. Click a card to open the item. The map is drawn with [ember-xyflow](https://github.com/betocantu93/ember-flow).
 
 | Overview                              | Failures                             |
 | ------------------------------------- | ------------------------------------ |

@@ -31,15 +31,30 @@ await mkdir(out, { recursive: true });
 
 const app = await _electron.launch({
   executablePath: electronPath,
-  args: [root, `--repo=${repo}`, `--user-data-dir=${userData}`],
+  args: [root, `--repo=${repo}`, `--user-data-dir=${userData}`, "--force-device-scale-factor=1"],
 });
 
 const page = await app.firstWindow();
 
-await app.evaluate(({ BrowserWindow }) => {
-  BrowserWindow.getAllWindows()[0].setContentSize(1280, 800);
-});
 await page.emulateMedia({ colorScheme: theme });
+await page.waitForSelector("h1");
+
+/**
+ * The window manager can still resize the window while it opens,
+ * so the size is set once the page is up, locked, and checked.
+ */
+await app.evaluate(({ BrowserWindow }) => {
+  const window = BrowserWindow.getAllWindows()[0];
+
+  window.setContentSize(1280, 800);
+  window.setResizable(false);
+});
+await page.waitForFunction(() => innerWidth === 1280 && innerHeight === 800);
+
+/**
+ * The flows fit their view once, at the first size, so the page loads again.
+ */
+await page.reload();
 await page.waitForSelector("h1");
 
 const pause = (ms) => page.waitForTimeout(ms);
@@ -113,34 +128,36 @@ async function screenshots() {
 }
 
 /**
- * Drains the queue from the UI, so the active batch and the bisect show while they run.
+ * Drains the queue from the UI and follows it on the queue map:
+ * the batch runs its gates, the bisect splits it, and the results land.
  */
 async function video() {
+  const map = page.getByRole("region", { name: "Queue map" });
+
   await go("/", "Overview");
   await pause(1500);
   await page.getByRole("button", { name: "Drain once" }).click();
-  await page.getByText("Batch #4, started").waitFor({ timeout: 60_000 });
+  await map.getByText("Testing (batch #4)").waitFor({ timeout: 60_000 });
+  await map.scrollIntoViewIfNeeded();
   await pause(1500);
-  await page.getByText("No batch is running.").waitFor({ timeout: 120_000 });
+  await map.getByText("No batch is running").waitFor({ timeout: 120_000 });
   await pause(2500);
 
-  await go("/failures", "Failures");
+  const bisect = page.getByRole("region", { name: "Bisect steps" });
+
+  await bisect.scrollIntoViewIfNeeded();
+  await pause(3000);
+
+  await map.scrollIntoViewIfNeeded();
+  await pause(800);
+  await map.locator(".ember-flow__controls-fitview").click();
+  await pause(1500);
+  await map.locator(".ember-flow__node", { hasText: "Add retry backoff" }).click();
+  await page.getByRole("heading", { level: 1, name: "Add retry backoff" }).waitFor();
   await pause(2500);
 
   await go("/batches", "Batches");
-  await page.getByText("Gate log: test").first().click();
   await pause(2500);
-
-  await go("/queue", "Items");
-  await pause(1000);
-  await go("/queue?state=landed", "Items");
-  await pause(1500);
-
-  await go("/worktrees", "Worktrees");
-  await pause(2000);
-
-  await go("/stats", "Stats");
-  await pause(2000);
 }
 
 /**
