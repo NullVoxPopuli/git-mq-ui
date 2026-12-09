@@ -67,12 +67,14 @@ describe("snapshot", () => {
       ],
     );
     assert.deepEqual(
-      batches[0].items.map((item) => [item.id.replace(/-[0-9a-f]{8}$/, ""), item.outcome]),
+      batches[0].items
+        .map((item) => [item.id.replace(/-[0-9a-f]{8}$/, ""), item.outcome])
+        .toSorted((x, y) => x[0].localeCompare(y[0])),
       [
         ["feat-auth", "landed"],
         ["feat-cache", "landed"],
-        ["fix-typo", "landed"],
         ["feat-metrics", "quarantined"],
+        ["fix-typo", "landed"],
       ],
     );
     assert.deepEqual(
@@ -83,21 +85,28 @@ describe("snapshot", () => {
 
   it("keeps the bisect tree of the last batch", async () => {
     const { lastBisectTree } = await snapshot(repo);
-    const shape = (node) => [node.outcome, node.items.length, node.children.map(shape)];
+    /**
+     * Items submitted in the same second queue in sha order, so halves are sorted here.
+     */
+    const shape = (node) => [
+      node.outcome,
+      node.items.length,
+      node.children.map(shape).toSorted((x, y) => String(x).localeCompare(String(y))),
+    ];
 
     assert.deepEqual(shape(lastBisectTree), [
       "bisected",
       4,
       [
-        ["landed", 2, []],
         [
           "bisected",
           2,
           [
-            ["quarantined", 1, []],
             ["landed", 1, []],
+            ["quarantined", 1, []],
           ],
         ],
+        ["landed", 2, []],
       ],
     ]);
   });
