@@ -11,3 +11,4 @@ minimumReleaseAgeExclude:
 allowBuilds:
   core-js: false
   electron: true
+  electron-winstaller: false

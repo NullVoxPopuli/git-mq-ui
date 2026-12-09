@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { app, BrowserWindow, dialog, ipcMain, net, protocol, shell } from "electron";
 
 import { action, events, isRepo, itemDetail, items, readLog, snapshot } from "./git-mq.js";
+import { usePathOfLoginShell } from "./shell-path.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const dist = resolve(here, "../dist");
@@ -125,6 +126,8 @@ async function createWindow() {
 }
 
 app.whenReady().then(async () => {
+  if (process.platform !== "win32") await usePathOfLoginShell();
+
   const fromArgs = repoFromArgs();
   const saved = (await loadSettings()).repo;
 

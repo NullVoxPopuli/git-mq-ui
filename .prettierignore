@@ -21,3 +21,4 @@ package-lock.json
 # ember-try
 /.node_modules.ember-try/
 tests/fixtures/
+release/
