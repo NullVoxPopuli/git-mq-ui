@@ -63,7 +63,7 @@
     "electron-builder": "^26.18.0",
     "ember-content-mapper": "^0.3.2",
     "ember-modifier": "^4.3.0",
-    "ember-primitives": "^0.66.0",
+    "ember-primitives": "^0.67.0",
     "ember-qunit": "^9.3.0",
     "ember-resources": "^7.1.0",
     "ember-scoped-css": "^3.5.4",

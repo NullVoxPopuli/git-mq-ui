@@ -2,7 +2,7 @@
 
 A desktop app that shows the state of a [git-mq](https://github.com/stefanpenner/git-mq) merge queue: queued and landed items, failure cards, bisected batches, stacked worktrees, stats, and health.
 
-![The app drains a queue: the active batch runs its gates, a broken commit is bisected out, and the failure card shows up](docs/demo.gif)
+![A drain on the queue map: the batch runs its gates and bisects out a broken commit, the bisect tree shows the splits, and a click on the failed card opens its failure card](docs/demo.gif)
 
 ## Install
 

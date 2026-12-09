@@ -122,8 +122,7 @@ function stableGraph<T>() {
 const themeOf = () => (colorScheme.isDark ? "dark" : "light");
 
 /**
- * Nodes that cannot be selected or dragged get no pointer events,
- * unless the flow has a click handler. The card links need the clicks.
+ * A click anywhere on a card opens its page, like the link in the card.
  */
 function linkOf(node: { type?: string; data: Record<string, unknown> }) {
   if (node.type === "item") return `/items/${(node.data as ItemData).item.id}`;

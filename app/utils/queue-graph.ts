@@ -64,6 +64,13 @@ function byQueueOrder(a: QueueItem, b: QueueItem) {
 
 const fixed = { draggable: false, connectable: false, selectable: false } as const;
 
+/**
+ * ember-xyflow gives a node that cannot be selected or dragged no pointer events,
+ * even with a click handler on the flow. A node's own style wins, so cards that
+ * open a page ask for the clicks back.
+ */
+const clickable = { ...fixed, style: { pointerEvents: "all" } } as const;
+
 function lane(id: string, label: string, x: number): QueueNode {
   return { id: `lane-${id}`, type: "lane", position: { x, y: 0 }, data: { label }, ...fixed };
 }
@@ -75,7 +82,7 @@ function itemNode(item: QueueItem, x: number, y: number, parentId?: string): Que
     position: { x, y },
     data: { item },
     ...(parentId ? { parentId, extent: "parent" as const } : {}),
-    ...fixed,
+    ...clickable,
   };
 }
 
@@ -135,7 +142,7 @@ export function queueGraph(snapshot: Snapshot): QueueGraph {
       type: "lease",
       position: { x: depth * INDENT, y: TOP + row * ROW },
       data: { lease },
-      ...fixed,
+      ...clickable,
     });
 
     for (const parent of lease.from) {
@@ -337,7 +344,7 @@ export function bisectGraph(tree: BisectNode) {
       type: "bisect",
       position: { x, y: depth * (CARD_HEIGHT + 56) },
       data: { outcome: node.outcome, items: node.items },
-      ...fixed,
+      ...clickable,
     });
 
     node.children.forEach((_, index) => {

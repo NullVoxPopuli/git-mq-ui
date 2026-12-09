@@ -45,7 +45,15 @@ module("Overview", function (hooks) {
 
   test("a card on the map opens its item", async function (assert) {
     await visit("/");
-    await click(`[aria-label='Queue map'] [data-id='item-${idOf("feat-export")}']`);
+
+    const card = `[aria-label='Queue map'] [data-id='item-${idOf("feat-export")}']`;
+
+    /**
+     * Test clicks skip CSS, so this checks that a mouse can reach the card.
+     */
+    assert.dom(card).hasStyle({ pointerEvents: "all" });
+
+    await click(card);
 
     assert.strictEqual(currentURL(), `/items/${idOf("feat-export")}`);
   });

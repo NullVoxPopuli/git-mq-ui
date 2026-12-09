@@ -261,8 +261,8 @@ importers:
         specifier: ^4.3.0
         version: 4.3.0(@babel/core@8.1.5)
       ember-primitives:
-        specifier: ^0.66.0
-        version: 0.66.0(@babel/core@8.1.5)(@ember/test-helpers@5.8.1(@babel/core@8.1.5))(@ember/test-waiters@4.1.2)(@glimmer/component@2.2.1)(@glint/template@1.11.2)(ember-modifier@4.3.0(@babel/core@8.1.5))(ember-resources@7.1.0(@glimmer/component@2.2.1)(@glint/template@1.11.2))(supports-color@8.1.1)
+        specifier: ^0.67.0
+        version: 0.67.0(@babel/core@8.1.5)(@ember/test-helpers@5.8.1(@babel/core@8.1.5))(@ember/test-waiters@4.1.2)(@glimmer/component@2.2.1)(@glint/template@1.11.2)(ember-modifier@4.3.0(@babel/core@8.1.5))(ember-resources@7.1.0(@glimmer/component@2.2.1)(@glint/template@1.11.2))(supports-color@8.1.1)
       ember-qunit:
         specifier: ^9.3.0
         version: 9.3.0(@ember/test-helpers@5.8.1(@babel/core@8.1.5))(qunit@3.0.0)
@@ -3315,8 +3315,8 @@ packages:
       '@glint/template':
         optional: true
 
-  ember-primitives@0.66.0:
-    resolution: {integrity: sha512-+64odjB5eujgE/G0JsbO4nh5/Q37MX+MnHKbrO2aRIBLtQ/ByyNchKa5BQCo8TjrKhtdTp+NUMR2POOPkZUZRA==}
+  ember-primitives@0.67.0:
+    resolution: {integrity: sha512-v+o6Qa1ueQEV1oy7RpRHA/Q4TjTbU5aHJwqw4vYQ+jR3UiKdalFIWicIZaSTLGLBStWeVgOM7+MVr4pVt4bpAQ==}
     hasBin: true
     peerDependencies:
       '@ember/test-helpers': '>= 3.2.0'
@@ -10509,7 +10509,7 @@ snapshots:
     transitivePeerDependencies:
       - '@babel/core'
 
-  ember-primitives@0.66.0(@babel/core@8.1.5)(@ember/test-helpers@5.8.1(@babel/core@8.1.5))(@ember/test-waiters@4.1.2)(@glimmer/component@2.2.1)(@glint/template@1.11.2)(ember-modifier@4.3.0(@babel/core@8.1.5))(ember-resources@7.1.0(@glimmer/component@2.2.1)(@glint/template@1.11.2))(supports-color@8.1.1):
+  ember-primitives@0.67.0(@babel/core@8.1.5)(@ember/test-helpers@5.8.1(@babel/core@8.1.5))(@ember/test-waiters@4.1.2)(@glimmer/component@2.2.1)(@glint/template@1.11.2)(ember-modifier@4.3.0(@babel/core@8.1.5))(ember-resources@7.1.0(@glimmer/component@2.2.1)(@glint/template@1.11.2))(supports-color@8.1.1):
     dependencies:
       '@babel/runtime': 7.29.17
       '@ember/test-waiters': 4.1.2
